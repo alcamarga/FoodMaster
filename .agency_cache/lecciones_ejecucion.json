@@ -1,0 +1,32 @@
+{
+  "lecciones": [
+    {
+      "tipo": "borrado_no_solicitado",
+      "archivo": "backend/services/receta_service.py",
+      "evidencia": "❌ BORRADO_NO_SOLICITADO — pérdida de código no autorizada: - El parche NO es sintácticamente válido: invalid syntax (línea 49).",
+      "regla": "Edita el archivo existente con parches SEARCH/REPLACE y conserva métodos, funciones, clases y exports que ya existían.",
+      "repeticiones": 1
+    },
+    {
+      "tipo": "borrado_no_solicitado",
+      "archivo": "servicios/costos_service.py",
+      "evidencia": "❌ BORRADO_NO_SOLICITADO — pérdida de código no autorizada: - El parche NO es sintácticamente válido: invalid syntax (línea 5).",
+      "regla": "Edita el archivo existente con parches SEARCH/REPLACE y conserva métodos, funciones, clases y exports que ya existían.",
+      "repeticiones": 6
+    },
+    {
+      "tipo": "borrado_no_solicitado",
+      "archivo": "frontend/src/app/components/admin-dashboard/inventario/inventario.ts",
+      "evidencia": "❌ BORRADO_NO_SOLICITADO — pérdida de código no autorizada: - BORRADO_NO_SOLICITADO: se pierde método 'InventarioComponent.agregarInsumo' (existe en el original). - BORRADO_NO_SOLI…",
+      "regla": "Edita el archivo existente con parches SEARCH/REPLACE y conserva métodos, funciones, clases y exports que ya existían.",
+      "repeticiones": 1
+    },
+    {
+      "tipo": "ruta_o_dependencia",
+      "archivo": "inventario.ts",
+      "evidencia": "../../../../environments/environment",
+      "regla": "Usa rutas relativas a la raíz del proyecto e importa solo módulos y dependencias que existan en disco (o que este mismo plan cree).",
+      "repeticiones": 1
+    }
+  ]
+}

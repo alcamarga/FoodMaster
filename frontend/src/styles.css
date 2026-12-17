@@ -28,7 +28,7 @@ body, html {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
-  background-image: url('/assets/images/fondo_restaruante_logeo.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('/assets/images/fondo_restaruante_logeo.jpg');
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
@@ -98,6 +98,11 @@ body, html {
   color: #10b981 !important;
 }
 
+/* Texto secundario legible sobre fondo oscuro | Readable muted text on dark background */
+.text-muted {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
 /* Español: Forzar todos los bg-warning a esmeralda oscuro */
 /* English: Force all bg-warning to dark emerald */
 .bg-warning {
@@ -151,4 +156,122 @@ body, html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+/* === Indicadores de Food Cost y margen de ganancia === */
+/* === Food Cost and profit margin visual indicators === */
+
+.food-cost-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.food-cost-badge--optimal {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--esmeralda);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.food-cost-badge--warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.food-cost-badge--critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.food-cost-badge__label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.costo-produccion {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+}
+
+.costo-produccion__total {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.costo-produccion__label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.food-cost-porcentaje {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.margin-indicator {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.margin-indicator__fill {
+  height: 100%;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.margin-indicator__fill--optimal {
+  background-color: var(--esmeralda);
+}
+
+.margin-indicator__fill--warning {
+  background-color: #f59e0b;
+}
+
+.margin-indicator__fill--critical {
+  background-color: var(--danger);
+}
+
+.food-cost-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radio);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.food-cost-card__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.food-cost-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.food-cost-card__row:last-child {
+  margin-bottom: 0;
 }

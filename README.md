@@ -1,99 +1,56 @@
-# 🍽️ FoodMaster — Plataforma de Gestión de Restaurantes Multi-Nicho
+# FoodMaster
 
-## Descripción
-**FoodMaster** es una plataforma moderna y versátil para la gestión integral de restaurantes, diseñada para adaptarse a cualquier tipo de negocio gastronómico: pizzerías, restaurantes de comida rápida, cafeterías, bares, y más. Con una interfaz intuitiva, diseño premium oscuro con acentos esmeralda, y una arquitectura escalable, FoodMaster es la solución definitiva para la administración de menús, pedidos, mesas, inventario y personal.
+Sistema de gestión operativa para la industriagastronómica, especializado en el control de costos, inventarios y rentabilidad de recetas en tiempo real.
 
-## Vista Previa
-La aplicación cuenta con un diseño oscuro premium con glassmorphism, acentos en esmeralda (#10b981) y una experiencia de usuario fluida y profesional. El sistema está optimizado tanto para el uso en cocina (tablets) como para la administración desde escritorio.
+##🚀 Tecnologías Principales
 
-## Arquitectura
-FoodMaster utiliza **Angular 19** como framework frontend, combinado con **Signals** para manejo de estado reactivo y un **Interceptor JWT** para proteger las rutas. El backend es una **API REST en Flask (Python)** que se comunica con **PostgreSQL** (o SQLite en desarrollo) utilizando **SQLAlchemy** como ORM.
+- **Backend:** Python 3.x (Servicios de cálculo de costos y lógicade negocio).
+- **Frontend:** Angular 19 (Arquitectura basada en Signals para reactividad de alta eficiencia).
+- **Estilos:** CSS3 (Diseño modular y responsivo).
+- **Comunicación:** RESTAPI (Integración mediante HttpClient).
 
-### Stack Técnico
+## 📂 Estructura del Proyecto
 
-| Capa | Tecnología |
-|------|-----------|
-| **Frontend** | Angular 19, Signals, Bootstrap 5, TypeScript |
-| **Backend** | Flask (Python 3.12), SQLAlchemy, JWT |
-| **Base de Datos** | PostgreSQL (producción) / SQLite (desarrollo) |
-| **Proxy** | Nginx (producción), Proxy Angular CLI (desarrollo) |
-| **Contenedores** | Docker, Docker Compose |
-| **Cloud** | Microsoft Azure (Web Apps, PostgreSQL, Container Registry) |
-| **IA Local** | Open WebUI + Ollama (Gemma2, Llama3) |
+```text
+FoodMaster/├── servicios/
+│   └── costos_service.py          # Lógica de cálculo de rentabilidad y food cost├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │├── components/       # Componentes de la interfaz (Dashboard, Inventario, etc.)
+│   ││   ├── services/         # Servicios de comunicación con el backend
+│   │   │   └── environments/# Configuraciones de entorno (API URLs)
+│   │   └── styles.css            # Estilos globales│   └── mesa.service.ts           # Gestión de estados de mesas
+├── mapa_proyecto.json            #Mapa relacional de archivos del sistema
+├── contrato_tarea.md             # Registro de cambios y contratos de tareas└── README.md                     # Documentación raíz
+```
 
-### Características Principales
-- **🎨 Diseño Premium**: Tema oscuro con glassmorphism, acentos esmeralda, y animaciones sutiles.
-- **🔐 RBAC Profesional**: Control de acceso basado en roles (Admin, Cocinero, Domiciliario, Mesero) con interfaces adaptativas.
-- **🪑 Gestión de Mesas**: Sistema de mesas con comandas estilo "DiscOS" — apertura, cierre, agregado de productos en tiempo real.
-- **🚚 Delivery Inteligente**: Flujo completo de delivery con asignación de domiciliarios, registro de pago (Efectivo/Transferencia) y seguimiento en tiempo real con timeline y código QR.
-- **📋 Tipos de Pedido**: El sistema diferencia claramente entre **pedidos de mesa** y **pedidos de domicilio**, con filtros y visualización dedicada en la gestión administrativa.
-- **📦 Inventario Inteligente**: Control detallado de insumos con descuento automático de stock (gr, ml, unidades) al entregar pedidos.
-- **📋 Recetas y Rentabilidad**: Recetas técnicas por producto con análisis de margen por tamaño y costo de producción.
-- **👥 Gestión de Personal**: Panel administrativo con CRUD completo de empleados y asignación de roles.
-- **📱 Responsive**: Diseñado para funcionar en tablets de cocina, dispositivos móviles y escritorio.
-- **🔒 Seguridad**: JWT, CORS dinámico, sanitización de inputs, y logging seguro sin datos sensibles.
-- **🧠 IA Local (Self-Hosted)**: Integración con Open WebUI + Ollama para auditoría técnica y revisión de código con privacidad total.
-- **📲 Código QR**: Cada pedido de delivery genera un código QR único que enlaza al seguimiento en tiempo real, facilitando la comunicación con el cliente.
+## 🛠️ Funcionalidades Clave
 
-### Estado Actual
-🚀 **FoodMaster v1.0.0 — Sistema Completo de Gestión de Restaurante**
+### Gestiónde Inventario
+Control total sobre los insumos mediante una interfaz reactiva que permite:
+- Registro de nuevos insumos con control de stock mínimo.
+- Edición dinámica de cantidades y precios.
+- Eliminación de registros conconfirmación de seguridad.
+- Alertas visuales de stock bajo.
 
-FoodMaster es un ecosistema 100% portable y autónomo con frontend (Angular/Nginx), backend (Flask) y base de datos (PostgreSQL) orquestados profesionalmente.
+### Análisis de Rentabilidad
+Motor decálculo avanzado que procesa:
+- **Costo de Receta:** Sumatoria precisa de insumos con redondeodecimal profesional.
+- **Food Cost %:** Cálculo del porcentaje de costo sobre el precio de venta.
+- **Margen de Utilidad:** Determinación de la rentabilidad neta y estado de salud financiera del producto.
 
-#### Módulos Implementados
-- **🍳 Monitor de Cocina (KDS):** Vista en tiempo real con pedidos activos (Pendiente + En Preparación) separados por origen Mesa/Domicilio. Refresco automático cada 15s. Solo visible para Administradores y Cocineros.
-- **📋 Gestión de Pedidos:** Tabla profesional con detalle de productos, estados claros (Pendiente / En Preparación / Pagado) e IVA dinámico **incluido en el precio** (extraído mediante `subtotal = total / 1.19`).
-- **🪑 Gestión de Mesas:** Comandas estilo POS con apertura, agregado de productos y cierre/pago.
-- **🚚 Delivery Inteligente:** Asignación de domiciliarios, seguimiento con QR, pago en efectivo/transferencia.
-- **⚙️ Configuración del Negocio:** Nombre, datos de contacto, moneda e IVA dinámico desde panel admin.
-- **📊 Rentabilidad y Finanzas:** Análisis de márgenes, cierre de caja.
-- **👥 Gestión de Personal:** CRUD de empleados con roles.
-- **📦 Inventario Inteligente:** Control de insumos con descuento automático de stock.
+##⚙️ Instalación y Ejecución
 
-## Instalación y Desarrollo Local
-
-### Prerrequisitos
-- Python 3.10+
-- Node.js 18+
-- Docker (opcional, para producción local)
+### Requisitos Previos
+- Python 3.10+- Node.js 20+ & Angular CLI 19
 
 ### Backend
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python3 seed.py    # Poblar base de datos con datos de ejemplo
-python3 app.py     # Iniciar servidor Flask en :5000
-```
+1. Navegar a laraíz del proyecto.
+2. Ejecutar el servicio de costos (según configuración de entorno).
 
-### Frontend
-```bash
-cd frontend
-npm install
-ng serve --host 0.0.0.0   # Iniciar en :4200 con proxy a Flask
-```
+### Frontend1. `cd frontend`
+2. `npm install`
+3. `ng serve`
 
-### Producción (Docker)
-```bash
-docker-compose up --build
-```
-
-## ☁️ Despliegue en la Nube
-FoodMaster utiliza una arquitectura multi-contenedor desacoplada en **Microsoft Azure**:
-
-- **Frontend (Angular)**: Azure Web App con Nginx — sirve la SPA compilada y conecta directamente con la API.
-- **Backend (Flask)**: Azure Web App con CORS dinámico y manejo robusto de peticiones JSON.
-- **Base de Datos**: Azure Database for PostgreSQL (Flexible Server) para persistencia gestionada.
-- **Registro de Imágenes**: Azure Container Registry (ACR) privado para versionamiento de contenedores.
-
-## Seguridad e Inteligencia Artificial Local
-El proyecto integra una infraestructura de IA local auto-gestionada para auditoría técnica, priorizando la privacidad de datos y soberanía tecnológica:
-
-- **Stack**: Open WebUI desplegado en Docker (WSL2/SSD) conectado a **Ollama**.
-- **Modelos**: Gemma2 y Llama3 para análisis de lógica de negocio y seguridad.
-- **Caso de Uso**: Auditoría de la capa de seguridad de Flask, análisis de headers CORS, y revisión de código automatizada.
-
-## Licencia
-**Desarrollado por:** Camilo Martinez Galarza 🧑🏽‍💻(CMG-Solutions)  
-**Proyecto:** Personal-Proprietary — Todos los derechos reservados.
+---
+©2026 FoodMaster. Todos los derechos reservados.

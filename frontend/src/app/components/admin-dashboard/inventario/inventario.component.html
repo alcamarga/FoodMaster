@@ -1,0 +1,25 @@
+<div class="card">
+  <div class="card-header">
+    Inventario
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Precio Venta</th>
+        <th>Costo Receta</th>
+        <th>% Food Cost</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let producto of productos">
+        <tr>
+          <td>{{ producto.nombre }}</td>
+          <td>{{ producto.precio_venta | currency:'USD':true }}</td>
+          <td>{{ producto.costo_receta | number:'.2-2' }}</td>
+          <td>{{ producto.food_cost_porcentaje | number:'.2-2' }}%</td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>

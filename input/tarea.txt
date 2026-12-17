@@ -1,0 +1,34 @@
+# CONTRATO DE TAREA — SPEC-DRIVEN (task_contract/v1)
+> Contract Gate: VALIDACIÓN DETERMINISTA SUPERADA (cero LLM). Empaquetado atómico por el bridge.
+
+## 1. QUÉ — OBJETIVO DE LA TAREA
+Reparación integral de estabilidad: corrección de errores sintácticos en backend (costos_service.py), recuperación del código truncado en el frontend (inventario.ts) y poblamiento de archivos auxiliares de metadata (mapa_proyecto.json y contrato_tarea.md).
+
+## 2. DÓNDE — ALCANCE EXACTO (ARCHIVO / COMPONENTE / SECCIÓN)
+servicios/costos_service.py, frontend/src/app/components/admin-dashboard/inventario/inventario.ts, mapa_proyecto.json y contrato_tarea.md.
+
+## 3. CÓMO — ESPECIFICACIÓN TÉCNICA
+Reorganizando saltos de línea y sintaxis de decoradores en Python completando `procesar_rentabilidad_producto`; implementando `cancelarEdicion()`, `actualizarInsumo()` y `eliminarInsumo()` con Angular Signals y HttpClient; definiendo el esquema JSON base de mapa del proyecto e inicializando la plantilla en `contrato_tarea.md`.
+
+## 4. LÍMITES — RESTRICCIONES (NO TOCAR)
+No realizar cambios destructivos en modelos o esquemas de base de datos; no dejar stubs, comentarios TODO ni bloques de código vacíos o truncados; mantener compatibilidad con las interfaces existentes (`Insumo` e `InsumoPayload`).
+
+## 5. ACEPTACIÓN — CRITERIOS DE VERIFICACIÓN
+`servicios/costos_service.py` importa sin `SyntaxError`; `inventario.ts` compila correctamente en Angular 19 sin errores de sintaxis; `mapa_proyecto.json` es un JSON válido con la estructura del proyecto y `contrato_tarea.md` deja de ser un archivo de 0 bytes.
+
+## 6. METADATOS DEL CONTRATO
+```json
+{
+  "esquema": "task_contract/v1",
+  "generado_por": "bridge_server.py::contract_gate",
+  "timestamp": "2026-12-14 17:04:25",
+  "proyecto": "FoodMaster",
+  "campos": [
+    "que",
+    "donde",
+    "como",
+    "limites",
+    "aceptacion"
+  ]
+}
+```
